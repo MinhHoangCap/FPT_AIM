@@ -1,0 +1,104 @@
+{
+  "run_id": "20261227_172703_ba",
+  "agent": "ba",
+  "holdout": "evals\\holdout\\ba_holdout_v1.jsonl",
+  "holdout_sha256": "b105c450270bd0db7b47792d2354105cf578460f61e41c17f24805490f707c16",
+  "model": "gpt-4o-mini",
+  "temperature": 0.0,
+  "prompt_a": {
+    "path": "agents\\ba_agent.md",
+    "total": 16,
+    "passed": 16,
+    "pass_rate": 1.0,
+    "checks": {
+      "ac_gwt_and_unique": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "clarification_questions_valid": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "expected_status_match": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "frontmatter_valid": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "has_user_stories": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "min_two_edge_cases_per_us": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "no_technical_leak": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "sections_complete": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      }
+    }
+  },
+  "prompt_b": {
+    "path": "agents\\ba_agent.md",
+    "total": 16,
+    "passed": 16,
+    "pass_rate": 1.0,
+    "checks": {
+      "ac_gwt_and_unique": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "clarification_questions_valid": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "expected_status_match": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "frontmatter_valid": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "has_user_stories": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "min_two_edge_cases_per_us": {
+        "passed": 12,
+        "total": 12,
+        "rate": 1.0
+      },
+      "no_technical_leak": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "sections_complete": {
+        "passed": 16,
+        "total": 16,
+        "rate": 1.0
+      }
+    }
+  }
+}

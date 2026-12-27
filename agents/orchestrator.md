@@ -27,3 +27,93 @@ Chỉ xuất ra JSON hợp lệ để ghi đè vào `artifacts/<feature_id>/00_s
   "decision_reason": "Lý do ngắn gọn cho quyết định chuyển bước",
   "requires_human_approval": false
 }
+
+# VÍ DỤ MẪU (FEW-SHOT EXAMPLES)
+
+## Ví dụ 1: Khởi tạo dự án mới (User Request -> BA)
+**Input:**
+- Yêu cầu người dùng: "Xây dựng chức năng giỏ hàng cho phép thêm sản phẩm và kiểm tra tồn kho." (`FEAT-001`)
+- `00_state.json`: Chưa tồn tại.
+
+**Output:**
+```json
+{
+  "feature_id": "FEAT-001",
+  "current_stage": "BA",
+  "next_agents": ["BA_AGENT"],
+  "retry_count": 0,
+  "decision_reason": "Khởi tạo luồng SDLC cho FEAT-001, giao BA phân tích yêu cầu và viết PRD.",
+  "requires_human_approval": false
+}
+```
+
+## Ví dụ 2: BA hoàn thành PRD -> Tạm dừng chờ duyệt (BA -> HUMAN_GATE)
+**Input:**
+- `00_state.json`: `{"feature_id": "FEAT-001", "current_stage": "BA", "retry_count": 0}`
+- `01_prd.md`: `status: "DRAFT"`
+- Validator schema: `VALID`
+
+**Output:**
+```json
+{
+  "feature_id": "FEAT-001",
+  "current_stage": "HUMAN_GATE",
+  "next_agents": [],
+  "retry_count": 0,
+  "decision_reason": "BA đã hoàn thành 01_prd.md hợp lệ. Tạm dừng tại Human Gate để người dùng duyệt PRD.",
+  "requires_human_approval": true
+}
+```
+
+## Ví dụ 3: Người dùng duyệt PRD -> Chuyển sang thiết kế (HUMAN_GATE -> SA)
+**Input:**
+- `00_state.json`: `{"feature_id": "FEAT-001", "current_stage": "HUMAN_GATE", "retry_count": 0}`
+- `01_prd.md`: `status: "APPROVED"`
+
+**Output:**
+```json
+{
+  "feature_id": "FEAT-001",
+  "current_stage": "SA",
+  "next_agents": ["SA_AGENT"],
+  "retry_count": 0,
+  "decision_reason": "Người dùng đã duyệt PRD. Chuyển sang SA để thiết kế kiến trúc, schema DB và OpenAPI.",
+  "requires_human_approval": false
+}
+```
+
+## Ví dụ 4: QC trả về FAIL (retry_count < 3 -> Điều hướng sửa lỗi)
+**Input:**
+- `00_state.json`: `{"feature_id": "FEAT-001", "current_stage": "QC", "retry_count": 1}`
+- `05_bug_report.json`: `{"feature_id": "FEAT-001", "decision": "FAIL", "bugs": [{"bug_id": "BUG-001", "severity": "HIGH", "assigned_to": "DEV_BE"}]}`
+- Validator schema: `VALID`
+
+**Output:**
+```json
+{
+  "feature_id": "FEAT-001",
+  "current_stage": "DEV_PARALLEL",
+  "next_agents": ["DEV_BE"],
+  "retry_count": 2,
+  "decision_reason": "QC FAIL với BUG-001 (HIGH) giao cho DEV_BE. Tăng retry_count lên 2 và định tuyến lại DEV_BE.",
+  "requires_human_approval": false
+}
+```
+
+## Ví dụ 5: QC trả về FAIL khi đã đạt giới hạn retry (retry_count >= 3 -> ESCALATE_TO_HUMAN)
+**Input:**
+- `00_state.json`: `{"feature_id": "FEAT-001", "current_stage": "QC", "retry_count": 3}`
+- `05_bug_report.json`: `{"feature_id": "FEAT-001", "decision": "FAIL", "bugs": [{"bug_id": "BUG-003", "severity": "HIGH", "assigned_to": "DEV_BE"}]}`
+- Validator schema: `VALID`
+
+**Output:**
+```json
+{
+  "feature_id": "FEAT-001",
+  "current_stage": "ESCALATE_TO_HUMAN",
+  "next_agents": [],
+  "retry_count": 3,
+  "decision_reason": "QC vẫn FAIL (BUG-003 mức HIGH) dù retry_count đã đạt giới hạn tối đa 3 lần. Dừng vòng lặp và chuyển cho người dùng xử lý.",
+  "requires_human_approval": true
+}
+```

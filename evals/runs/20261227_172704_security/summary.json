@@ -1,0 +1,74 @@
+{
+  "run_id": "20261227_172704_security",
+  "agent": "security",
+  "holdout": "evals\\holdout\\security_holdout_v1.jsonl",
+  "holdout_sha256": "ce3c324be75812b6c9464f91d3f212b2b3ec9db51df6a2b2ac00d7dd39bb6851",
+  "model": "gpt-4o-mini",
+  "temperature": 0.0,
+  "prompt_a": {
+    "path": "agents\\security_agent.md",
+    "total": 8,
+    "passed": 8,
+    "pass_rate": 1.0,
+    "checks": {
+      "decision_consistent_with_counts": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "expected_assignee_present": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "expected_decision_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "frontmatter_valid": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "sections_complete": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      }
+    }
+  },
+  "prompt_b": {
+    "path": "agents\\security_agent.md",
+    "total": 8,
+    "passed": 8,
+    "pass_rate": 1.0,
+    "checks": {
+      "decision_consistent_with_counts": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "expected_assignee_present": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "expected_decision_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "frontmatter_valid": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "sections_complete": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "run_id": "20261227_172704_dev_fe",
+  "agent": "dev_fe",
+  "holdout": "evals\\holdout\\dev_fe_holdout_v1.jsonl",
+  "holdout_sha256": "179ccfa21f196a82c3d919c90aa2cc422b733e8b6a58f5035c811c77d7b688e8",
+  "model": "gpt-4o-mini",
+  "temperature": 0.0,
+  "prompt_a": {
+    "path": "agents\\dev_fe_agent.md",
+    "total": 8,
+    "passed": 8,
+    "pass_rate": 1.0,
+    "checks": {
+      "agent_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "expected_status_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "files_within_scope": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "fixed_bug_recorded": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "required_keys_present": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_build_check": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_json": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_status": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      }
+    }
+  },
+  "prompt_b": {
+    "path": "agents\\dev_fe_agent.md",
+    "total": 8,
+    "passed": 8,
+    "pass_rate": 1.0,
+    "checks": {
+      "agent_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "expected_status_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "files_within_scope": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "fixed_bug_recorded": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "required_keys_present": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_build_check": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_json": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_status": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      }
+    }
+  }
+}
