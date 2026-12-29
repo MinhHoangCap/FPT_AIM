@@ -66,3 +66,6 @@ multi-agent-sdlc/
   $env:LLM_API_KEY = "your-api-key"
   python evals/robustness/run_robustness.py --mode live --model gpt-4o-mini
   ```
+
+Evd running skill
+  ![alt text](image.png)
