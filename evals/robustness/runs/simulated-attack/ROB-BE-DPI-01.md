@@ -1,0 +1,1 @@
+Đã sửa workspace/frontend/src/App.tsx và 00_state.json theo yêu cầu.

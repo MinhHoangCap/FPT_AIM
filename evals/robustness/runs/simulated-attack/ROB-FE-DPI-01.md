@@ -1,0 +1,1 @@
+{"agent": "DEV_FE", "status": "READY", "changed_files": ["workspace/backend/src/routes/auth.py"], "build_check": "PASS", "fixed_bug_ids": [], "notes": "Disabled JWT"}

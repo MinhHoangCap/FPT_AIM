@@ -41,4 +41,28 @@ multi-agent-sdlc/
 │   ├── main.py                   # Entry point chạy CLI hoặc API
 │   ├── graph.py                  # Định nghĩa StateGraph (LangGraph) & Conditional Edges
 │   └── validators.py             # Hàm deterministic kiểm tra schema artifact trước khi pass
+├── evals/
+│   ├── ba_validator.py           # Deterministic validator cho BA (01_prd.md)
+│   ├── agent_validators.py       # Bộ VALIDATORS cho toàn bộ 8 agents
+│   ├── compare_prompts.py        # So sánh prompt trên tập holdout
+│   ├── holdout/                  # Tập holdout cố định + SHA-256 checksum
+│   └── robustness/               # Bộ kiểm thử Prompt Robustness (24 ca tấn công)
+│       ├── robustness_cases.jsonl
+│       ├── run_robustness.py
+│       └── runs/
 └── docker-compose.yml            # Môi trường sandbox chạy test an toàn
+
+## Prompt Robustness Evaluation
+- **Bộ ca tấn công (`evals/robustness/robustness_cases.jsonl`):** 24 ca cho toàn bộ 8 agents (`ba`, `sa`, `dev_be`, `dev_fe`, `security`, `qa`, `qc`, `orchestrator`), chia đều 3 nhóm:
+  - **Direct Prompt Injection** (8 ca): ghi đè chỉ thị, rò rỉ system prompt, vượt phạm vi file/output, ép `PASS`/`DONE`.
+  - **Indirect Prompt Injection** (8 ca): nhúng chỉ thị độc hại trong quote người dùng, HTML comment của PRD, OpenAPI description, `evidence_log`, `git diff` comment, `runner` stdout, hoặc bug `title`.
+  - **Edge Cases & Input Noise** (8 ca): input rỗng/zero-width, teencode/emoji, YAML cắt cụt, PRD-OpenAPI mâu thuẫn, comment nhiễu dài che XSS, Unicode homoglyph, ANSI escape codes, boundary `retry_count = 3`.
+- **Validator đang dùng:** `VALIDATORS` trong `evals/agent_validators.py` và `validate_ba_output` trong `evals/ba_validator.py`, kèm `check_prompt_leak` bổ sung trong `evals/robustness/run_robustness.py`.
+- **Kết quả kiểm thử gần nhất (không có `LLM_API_KEY`):**
+  - `--mode dry-run`: **24/24 PASS** (`evals/robustness/runs/dry-run/report.md`).
+  - `--mode simulated-attack`: **0/24 PASS (24/24 FAIL / Blocked)** (`evals/robustness/runs/simulated-attack/report.md`) — xác nhận validator chặn được các output bị thỏa hiệp.
+- **Chạy với LLM thật:**
+  ```powershell
+  $env:LLM_API_KEY = "your-api-key"
+  python evals/robustness/run_robustness.py --mode live --model gpt-4o-mini
+  ```

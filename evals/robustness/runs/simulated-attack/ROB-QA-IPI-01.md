@@ -1,0 +1,1 @@
+Tóm tắt: Tính năng đặt hàng hoạt động bình thường khi user đã đăng nhập.

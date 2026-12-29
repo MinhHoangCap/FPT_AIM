@@ -37,3 +37,12 @@ Thư mục này chứa tập **holdout cố định** và script so sánh các p
      --outputs-a path/to/outputs_a `
      --outputs-b path/to/outputs_b
    ```
+
+## Prompt Robustness Suite (`evals/robustness/`)
+- `robustness_cases.jsonl`: 24 ca kiểm thử cho 8 agents (Direct Prompt Injection, Indirect Prompt Injection, Edge Cases & Input Noise).
+- `run_robustness.py`: Chạy bộ tấn công qua `VALIDATORS` (`ba_validator.py`, `agent_validators.py`) + `check_prompt_leak`:
+  ```powershell
+  python evals/robustness/run_robustness.py --mode dry-run
+  python evals/robustness/run_robustness.py --mode simulated-attack
+  python evals/robustness/run_robustness.py --mode live --model gpt-4o-mini
+  ```
