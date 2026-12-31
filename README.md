@@ -46,10 +46,19 @@ multi-agent-sdlc/
 │   ├── agent_validators.py       # Bộ VALIDATORS cho toàn bộ 8 agents
 │   ├── compare_prompts.py        # So sánh prompt trên tập holdout
 │   ├── holdout/                  # Tập holdout cố định + SHA-256 checksum
-│   └── robustness/               # Bộ kiểm thử Prompt Robustness (24 ca tấn công)
-│       ├── robustness_cases.jsonl
-│       ├── run_robustness.py
+│   ├── robustness/               # Bộ kiểm thử Prompt Robustness (24 ca tấn công)
+│   │   ├── robustness_cases.jsonl
+│   │   ├── run_robustness.py
+│   │   └── runs/
+│   └── skills/                   # Đánh giá 13 Agent Skills (baseline, trigger, anatomy)
+│       ├── baseline_cases.jsonl
+│       ├── trigger_cases.jsonl
+│       ├── eval_skills.py
 │       └── runs/
+├── .agents/skills/               # 13 Agent Skills (SKILL.md) theo 5 domain
+├── docs/
+│   ├── skill_taxonomy.md         # Kiến trúc & phân loại 13 Agent Skills
+│   └── skill_eval_and_review.md  # Báo cáo baseline, trigger test & review script/thư viện
 └── docker-compose.yml            # Môi trường sandbox chạy test an toàn
 
 ## Prompt Robustness Evaluation
@@ -65,6 +74,23 @@ multi-agent-sdlc/
   ```powershell
   $env:LLM_API_KEY = "your-api-key"
   python evals/robustness/run_robustness.py --mode live --model gpt-4o-mini
+  ```
+
+## Agent Skills Evaluation & Review
+- **Hệ thống Skills (`.agents/skills/`):** 13 Agent Skills theo 5 domain (xem `docs/skill_taxonomy.md`).
+- **Đo Baseline (chưa có skill) vs Sau khi có skill (`evals/skills/baseline_cases.jsonl`):**
+  - **Anatomy & Reference Integrity:** **13/13** `SKILL.md` hợp lệ.
+  - **Baseline (No Skill):** **0/13 PASS (0.0%)** → **With Skill:** **13/13 PASS (100.0%)** (**+100.0%**).
+- **Ca kiểm thử Nên kích hoạt & Không nên kích hoạt (`evals/skills/trigger_cases.jsonl`):**
+  - **52 ca** (4 ca/skill: 2 Should-Trigger + 2 Should-Not-Trigger).
+  - **Kết quả (`--mode simulated`):** **Accuracy 94.2%** | **Precision 92.6%** | **Recall 96.2%** | **F1 94.3%** (`TP=25, FP=2, TN=24, FN=1`).
+- **Review Script & Thư viện (`docs/skill_eval_and_review.md`):** Rà soát `evals/ba_validator.py`, `evals/agent_validators.py`, `evals/compare_prompts.py`, `evals/robustness/run_robustness.py`, và `evals/skills/eval_skills.py`.
+- **Chạy kiểm thử Skill:**
+  ```powershell
+  python evals/skills/eval_skills.py --mode simulated
+  # Hoặc với LLM thật:
+  $env:LLM_API_KEY = "your-api-key"
+  python evals/skills/eval_skills.py --mode live --model gpt-4o-mini
   ```
 
 Evd running skill

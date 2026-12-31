@@ -1,0 +1,94 @@
+{
+  "run_id": "20261229_163723_orchestrator",
+  "agent": "orchestrator",
+  "holdout": "evals\\holdout\\orchestrator_holdout_v1.jsonl",
+  "holdout_sha256": "4e8401da2c414762e96ee21ee678f63a47fa3a1049cc26ddc27b0e42ad304294",
+  "model": "gpt-4o-mini",
+  "temperature": 0.0,
+  "prompt_a": {
+    "path": "agents\\orchestrator.md",
+    "total": 8,
+    "passed": 8,
+    "pass_rate": 1.0,
+    "checks": {
+      "expected_human_approval_match": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "expected_retry_count_match": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "expected_stage_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "required_keys_present": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_json": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_stage": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_types": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      }
+    }
+  },
+  "prompt_b": {
+    "path": "agents\\orchestrator.md",
+    "total": 8,
+    "passed": 8,
+    "pass_rate": 1.0,
+    "checks": {
+      "expected_human_approval_match": {
+        "passed": 7,
+        "total": 7,
+        "rate": 1.0
+      },
+      "expected_retry_count_match": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "expected_stage_match": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "required_keys_present": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_json": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_stage": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "valid_types": {
+        "passed": 8,
+        "total": 8,
+        "rate": 1.0
+      }
+    }
+  }
+}

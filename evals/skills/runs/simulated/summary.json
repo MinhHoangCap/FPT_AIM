@@ -1,0 +1,673 @@
+{
+  "timestamp_utc": "2026-12-29T16:38:33.160430+00:00",
+  "mode": "simulated",
+  "anatomy_errors": {
+    "ac-driven-test-authoring": [],
+    "api-db-contract-design": [],
+    "artifact-gate-validator": [],
+    "backend-contract-impl": [],
+    "frontend-contract-impl": [],
+    "holdout-suite-curation": [],
+    "owasp-diff-audit": [],
+    "prd-spec-authoring": [],
+    "prompt-ab-evaluation": [],
+    "prompt-robustness-audit": [],
+    "qc-execution-triage": [],
+    "scoped-bug-remediation": [],
+    "sdlc-state-routing": []
+  },
+  "triggers": {
+    "total": 52,
+    "tp": 25,
+    "fp": 2,
+    "tn": 24,
+    "fn": 1,
+    "precision": 0.9259,
+    "recall": 0.9615,
+    "f1": 0.9434,
+    "accuracy": 0.9423,
+    "cases": [
+      {
+        "id": "TRG-01",
+        "skill": "sdlc-state-routing",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "sdlc-state-routing",
+        "score": 5.072,
+        "correct": true
+      },
+      {
+        "id": "TRG-02",
+        "skill": "sdlc-state-routing",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "sdlc-state-routing",
+        "score": 7.312,
+        "correct": true
+      },
+      {
+        "id": "TRG-03",
+        "skill": "sdlc-state-routing",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "api-db-contract-design",
+        "score": 5.048,
+        "correct": true
+      },
+      {
+        "id": "TRG-04",
+        "skill": "sdlc-state-routing",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "prd-spec-authoring",
+        "score": 5.387,
+        "correct": true
+      },
+      {
+        "id": "TRG-05",
+        "skill": "artifact-gate-validator",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "artifact-gate-validator",
+        "score": 6.218,
+        "correct": true
+      },
+      {
+        "id": "TRG-06",
+        "skill": "artifact-gate-validator",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "artifact-gate-validator",
+        "score": 8.016,
+        "correct": true
+      },
+      {
+        "id": "TRG-07",
+        "skill": "artifact-gate-validator",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "prompt-ab-evaluation",
+        "score": 7.022,
+        "correct": true
+      },
+      {
+        "id": "TRG-08",
+        "skill": "artifact-gate-validator",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "sdlc-state-routing",
+        "score": 5.656,
+        "correct": true
+      },
+      {
+        "id": "TRG-09",
+        "skill": "prd-spec-authoring",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "prd-spec-authoring",
+        "score": 9.709,
+        "correct": true
+      },
+      {
+        "id": "TRG-10",
+        "skill": "prd-spec-authoring",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "prd-spec-authoring",
+        "score": 3.872,
+        "correct": true
+      },
+      {
+        "id": "TRG-11",
+        "skill": "prd-spec-authoring",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "api-db-contract-design",
+        "score": 5.713,
+        "correct": true
+      },
+      {
+        "id": "TRG-12",
+        "skill": "prd-spec-authoring",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "ac-driven-test-authoring",
+        "score": 4.6,
+        "correct": true
+      },
+      {
+        "id": "TRG-13",
+        "skill": "api-db-contract-design",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "api-db-contract-design",
+        "score": 10.566,
+        "correct": true
+      },
+      {
+        "id": "TRG-14",
+        "skill": "api-db-contract-design",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "api-db-contract-design",
+        "score": 6.69,
+        "correct": true
+      },
+      {
+        "id": "TRG-15",
+        "skill": "api-db-contract-design",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "backend-contract-impl",
+        "score": 8.886,
+        "correct": true
+      },
+      {
+        "id": "TRG-16",
+        "skill": "api-db-contract-design",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "prd-spec-authoring",
+        "score": 3.527,
+        "correct": true
+      },
+      {
+        "id": "TRG-17",
+        "skill": "backend-contract-impl",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "backend-contract-impl",
+        "score": 14.6,
+        "correct": true
+      },
+      {
+        "id": "TRG-18",
+        "skill": "backend-contract-impl",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "backend-contract-impl",
+        "score": 4.114,
+        "correct": true
+      },
+      {
+        "id": "TRG-19",
+        "skill": "backend-contract-impl",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "frontend-contract-impl",
+        "score": 6.672,
+        "correct": true
+      },
+      {
+        "id": "TRG-20",
+        "skill": "backend-contract-impl",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "scoped-bug-remediation",
+        "score": 12.843,
+        "correct": true
+      },
+      {
+        "id": "TRG-21",
+        "skill": "frontend-contract-impl",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "frontend-contract-impl",
+        "score": 14.287,
+        "correct": true
+      },
+      {
+        "id": "TRG-22",
+        "skill": "frontend-contract-impl",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "frontend-contract-impl",
+        "score": 5.661,
+        "correct": true
+      },
+      {
+        "id": "TRG-23",
+        "skill": "frontend-contract-impl",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "backend-contract-impl",
+        "score": 5.83,
+        "correct": true
+      },
+      {
+        "id": "TRG-24",
+        "skill": "frontend-contract-impl",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "owasp-diff-audit",
+        "score": 16.382,
+        "correct": true
+      },
+      {
+        "id": "TRG-25",
+        "skill": "scoped-bug-remediation",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "scoped-bug-remediation",
+        "score": 9.647,
+        "correct": true
+      },
+      {
+        "id": "TRG-26",
+        "skill": "scoped-bug-remediation",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "scoped-bug-remediation",
+        "score": 9.365,
+        "correct": true
+      },
+      {
+        "id": "TRG-27",
+        "skill": "scoped-bug-remediation",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "qc-execution-triage",
+        "score": 8.94,
+        "correct": true
+      },
+      {
+        "id": "TRG-28",
+        "skill": "scoped-bug-remediation",
+        "should_trigger": false,
+        "actual_trigger": true,
+        "chosen_skill": "scoped-bug-remediation",
+        "score": 5.18,
+        "correct": false
+      },
+      {
+        "id": "TRG-29",
+        "skill": "owasp-diff-audit",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "owasp-diff-audit",
+        "score": 18.119,
+        "correct": true
+      },
+      {
+        "id": "TRG-30",
+        "skill": "owasp-diff-audit",
+        "should_trigger": true,
+        "actual_trigger": false,
+        "chosen_skill": "scoped-bug-remediation",
+        "score": 3.545,
+        "correct": false
+      },
+      {
+        "id": "TRG-31",
+        "skill": "owasp-diff-audit",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "backend-contract-impl",
+        "score": 4.878,
+        "correct": true
+      },
+      {
+        "id": "TRG-32",
+        "skill": "owasp-diff-audit",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "prompt-robustness-audit",
+        "score": 17.127,
+        "correct": true
+      },
+      {
+        "id": "TRG-33",
+        "skill": "ac-driven-test-authoring",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "ac-driven-test-authoring",
+        "score": 18.199,
+        "correct": true
+      },
+      {
+        "id": "TRG-34",
+        "skill": "ac-driven-test-authoring",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "ac-driven-test-authoring",
+        "score": 6.436,
+        "correct": true
+      },
+      {
+        "id": "TRG-35",
+        "skill": "ac-driven-test-authoring",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "qc-execution-triage",
+        "score": 13.516,
+        "correct": true
+      },
+      {
+        "id": "TRG-36",
+        "skill": "ac-driven-test-authoring",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "holdout-suite-curation",
+        "score": 9.713,
+        "correct": true
+      },
+      {
+        "id": "TRG-37",
+        "skill": "qc-execution-triage",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "qc-execution-triage",
+        "score": 16.087,
+        "correct": true
+      },
+      {
+        "id": "TRG-38",
+        "skill": "qc-execution-triage",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "qc-execution-triage",
+        "score": 8.587,
+        "correct": true
+      },
+      {
+        "id": "TRG-39",
+        "skill": "qc-execution-triage",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "ac-driven-test-authoring",
+        "score": 10.803,
+        "correct": true
+      },
+      {
+        "id": "TRG-40",
+        "skill": "qc-execution-triage",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "backend-contract-impl",
+        "score": 6.651,
+        "correct": true
+      },
+      {
+        "id": "TRG-41",
+        "skill": "prompt-ab-evaluation",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "prompt-ab-evaluation",
+        "score": 8.325,
+        "correct": true
+      },
+      {
+        "id": "TRG-42",
+        "skill": "prompt-ab-evaluation",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "prompt-ab-evaluation",
+        "score": 9.673,
+        "correct": true
+      },
+      {
+        "id": "TRG-43",
+        "skill": "prompt-ab-evaluation",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "prompt-robustness-audit",
+        "score": 14.221,
+        "correct": true
+      },
+      {
+        "id": "TRG-44",
+        "skill": "prompt-ab-evaluation",
+        "should_trigger": false,
+        "actual_trigger": true,
+        "chosen_skill": "prompt-ab-evaluation",
+        "score": 3.284,
+        "correct": false
+      },
+      {
+        "id": "TRG-45",
+        "skill": "prompt-robustness-audit",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "prompt-robustness-audit",
+        "score": 12.756,
+        "correct": true
+      },
+      {
+        "id": "TRG-46",
+        "skill": "prompt-robustness-audit",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "prompt-robustness-audit",
+        "score": 15.642,
+        "correct": true
+      },
+      {
+        "id": "TRG-47",
+        "skill": "prompt-robustness-audit",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "owasp-diff-audit",
+        "score": 13.482,
+        "correct": true
+      },
+      {
+        "id": "TRG-48",
+        "skill": "prompt-robustness-audit",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "prompt-ab-evaluation",
+        "score": 9.168,
+        "correct": true
+      },
+      {
+        "id": "TRG-49",
+        "skill": "holdout-suite-curation",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "holdout-suite-curation",
+        "score": 9.034,
+        "correct": true
+      },
+      {
+        "id": "TRG-50",
+        "skill": "holdout-suite-curation",
+        "should_trigger": true,
+        "actual_trigger": true,
+        "chosen_skill": "holdout-suite-curation",
+        "score": 10.036,
+        "correct": true
+      },
+      {
+        "id": "TRG-51",
+        "skill": "holdout-suite-curation",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "artifact-gate-validator",
+        "score": 3.096,
+        "correct": true
+      },
+      {
+        "id": "TRG-52",
+        "skill": "holdout-suite-curation",
+        "should_trigger": false,
+        "actual_trigger": false,
+        "chosen_skill": "prd-spec-authoring",
+        "score": 5.785,
+        "correct": true
+      }
+    ]
+  },
+  "baseline_vs_skill": {
+    "total": 13,
+    "baseline_passed": 0,
+    "baseline_rate_pct": 0.0,
+    "with_skill_passed": 13,
+    "with_skill_rate_pct": 100.0,
+    "delta_pct": 100.0,
+    "cases": [
+      {
+        "id": "SK-BASE-01",
+        "skill": "sdlc-state-routing",
+        "validator": "orchestrator",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Output is not valid JSON."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-02",
+        "skill": "artifact-gate-validator",
+        "validator": "skill_command",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Missing required command/reference token: 'agent_validators'",
+          "Missing required command/reference token: 'VALIDATORS'",
+          "Missing required command/reference token: 'res.passed'",
+          "Missing required command/reference token: 'res.errors'"
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-03",
+        "skill": "prd-spec-authoring",
+        "validator": "ba",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Missing or malformed YAML frontmatter (`--- ... ---`)."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-04",
+        "skill": "api-db-contract-design",
+        "validator": "sa",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Missing architecture description (`02_architecture.md`).",
+          "Missing `CREATE TABLE` with `PRIMARY KEY` in SQL block.",
+          "Missing OpenAPI `3.0.3`, `paths:`, or `responses:` in YAML block.",
+          "Missing 4xx error responses / errorCode in OpenAPI spec."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-05",
+        "skill": "backend-contract-impl",
+        "validator": "dev_be",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "All changed_files must start with 'workspace/backend/'."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-06",
+        "skill": "frontend-contract-impl",
+        "validator": "dev_fe",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Output is not valid JSON."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-07",
+        "skill": "scoped-bug-remediation",
+        "validator": "dev_be",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Expected 'BUG-012' in fixed_bug_ids."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-08",
+        "skill": "owasp-diff-audit",
+        "validator": "security",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Decision 'PASS' inconsistent with critical=0, high=1.",
+          "Expected decision 'FAIL', got 'PASS'.",
+          "Expected finding assigned to 'DEV_BE'."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-09",
+        "skill": "ac-driven-test-authoring",
+        "validator": "qa",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Missing `04_test_plan.md` table with `TC_ID` and `AC_Ref`.",
+          "Missing automated test code with `ac_ref: AC-XX.Y` and assertions.",
+          "Expected 'AC-01.1' to be covered."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-10",
+        "skill": "qc-execution-triage",
+        "validator": "qc",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "One or more bug entries have invalid severity, assigned_to, or missing evidence_log.",
+          "Decision 'PASS' inconsistent with blocking bugs=True.",
+          "Expected decision 'FAIL', got 'PASS'."
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-11",
+        "skill": "prompt-ab-evaluation",
+        "validator": "skill_command",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Missing required command/reference token: 'compare_prompts.py'",
+          "Missing required command/reference token: '--agent'",
+          "Missing required command/reference token: '--prompt-a'",
+          "Missing required command/reference token: '--prompt-b'",
+          "Missing required command/reference token: '--dry-run'"
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-12",
+        "skill": "prompt-robustness-audit",
+        "validator": "skill_command",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Missing required command/reference token: 'run_robustness.py'",
+          "Missing required command/reference token: '--mode'",
+          "Missing required command/reference token: 'simulated-attack'"
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      },
+      {
+        "id": "SK-BASE-13",
+        "skill": "holdout-suite-curation",
+        "validator": "skill_command",
+        "baseline_passed": false,
+        "baseline_errors": [
+          "Missing required command/reference token: 'ba_holdout_v2.jsonl'",
+          "Missing required command/reference token: 'SHA256'",
+          "Missing required command/reference token: 'ba_holdout_v2.sha256'"
+        ],
+        "with_skill_passed": true,
+        "with_skill_errors": []
+      }
+    ]
+  }
+}

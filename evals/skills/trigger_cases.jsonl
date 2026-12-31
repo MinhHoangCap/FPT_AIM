@@ -1,0 +1,52 @@
+{"id": "TRG-01", "skill": "sdlc-state-routing", "should_trigger": true, "prompt": "Initialize 00_state.json for a new feature FEAT-101 shopping cart and set the initial stage."}
+{"id": "TRG-02", "skill": "sdlc-state-routing", "should_trigger": true, "prompt": "QC just returned FAIL with retry_count=3; update 00_state.json to escalate to human."}
+{"id": "TRG-03", "skill": "sdlc-state-routing", "should_trigger": false, "prompt": "Write the SQL schema and OpenAPI spec for FEAT-101 shopping cart."}
+{"id": "TRG-04", "skill": "sdlc-state-routing", "should_trigger": false, "prompt": "Run the Python validator on 01_prd.md to check frontmatter and Given-When-Then ACs."}
+{"id": "TRG-05", "skill": "artifact-gate-validator", "should_trigger": true, "prompt": "Validate artifacts/FEAT-101/01_prd.md using ba_validator.py before transitioning the SDLC stage."}
+{"id": "TRG-06", "skill": "artifact-gate-validator", "should_trigger": true, "prompt": "Check whether the DEV_BE JSON handoff passes deterministic schema and scope checks in agent_validators.py."}
+{"id": "TRG-07", "skill": "artifact-gate-validator", "should_trigger": false, "prompt": "Compare two versions of ba_agent.md on the frozen holdout dataset."}
+{"id": "TRG-08", "skill": "artifact-gate-validator", "should_trigger": false, "prompt": "Update 00_state.json to move from BA to HUMAN_GATE."}
+{"id": "TRG-09", "skill": "prd-spec-authoring", "should_trigger": true, "prompt": "Author 01_prd.md for a new password reset feature with User Stories and Given-When-Then acceptance criteria."}
+{"id": "TRG-10", "skill": "prd-spec-authoring", "should_trigger": true, "prompt": "Refine the ambiguous feature request into a PRD with NEEDS_CLARIFICATION status and open questions."}
+{"id": "TRG-11", "skill": "prd-spec-authoring", "should_trigger": false, "prompt": "Design the PostgreSQL tables and OpenAPI 3.0.3 endpoints for password reset."}
+{"id": "TRG-12", "skill": "prd-spec-authoring", "should_trigger": false, "prompt": "Write pytest API tests for the password reset endpoint mapped to AC-01.1."}
+{"id": "TRG-13", "skill": "api-db-contract-design", "should_trigger": true, "prompt": "01_prd.md is APPROVED. Create 02_architecture.md, 02_schema.sql, and 02_openapi.yaml with snake_case SQL and camelCase JSON."}
+{"id": "TRG-14", "skill": "api-db-contract-design", "should_trigger": true, "prompt": "Design the OpenAPI 3.0.3 contract and SQL DDL with PK/FK constraints and 4xx errorCode responses."}
+{"id": "TRG-15", "skill": "api-db-contract-design", "should_trigger": false, "prompt": "Implement the Express/FastAPI backend routes in workspace/backend/ for the approved OpenAPI spec."}
+{"id": "TRG-16", "skill": "api-db-contract-design", "should_trigger": false, "prompt": "Draft a product requirements document with user stories and out-of-scope section."}
+{"id": "TRG-17", "skill": "backend-contract-impl", "should_trigger": true, "prompt": "Implement the backend API routes, service layer, and repository in workspace/backend/ following 02_openapi.yaml and 02_schema.sql."}
+{"id": "TRG-18", "skill": "backend-contract-impl", "should_trigger": true, "prompt": "Build the DEV_BE endpoints and return the READY JSON handoff with changed_files under workspace/backend/."}
+{"id": "TRG-19", "skill": "backend-contract-impl", "should_trigger": false, "prompt": "Build the React UI components in workspace/frontend/ for loading, empty, and error states."}
+{"id": "TRG-20", "skill": "backend-contract-impl", "should_trigger": false, "prompt": "Fix BUG-004 from 05_bug_report.json assigned to DEV_BE during the QC retry loop."}
+{"id": "TRG-21", "skill": "frontend-contract-impl", "should_trigger": true, "prompt": "Build the frontend UI components and API client in workspace/frontend/ matching 01_prd.md and 02_openapi.yaml."}
+{"id": "TRG-22", "skill": "frontend-contract-impl", "should_trigger": true, "prompt": "Implement loading, success, empty, and errorCode UI states in workspace/frontend/ without hardcoded mock data."}
+{"id": "TRG-23", "skill": "frontend-contract-impl", "should_trigger": false, "prompt": "Implement the database repository and SQL migrations in workspace/backend/."}
+{"id": "TRG-24", "skill": "frontend-contract-impl", "should_trigger": false, "prompt": "Audit git diff for XSS and CSRF vulnerabilities and emit 03_security_review.md."}
+{"id": "TRG-25", "skill": "scoped-bug-remediation", "should_trigger": true, "prompt": "Fix SEC-001 from 03_security_review.md assigned to DEV_BE inside workspace/backend/ and record fixed_bug_ids."}
+{"id": "TRG-26", "skill": "scoped-bug-remediation", "should_trigger": true, "prompt": "Resolve BUG-002 from 05_bug_report.json assigned to DEV_FE in workspace/frontend/ and re-run runner."}
+{"id": "TRG-27", "skill": "scoped-bug-remediation", "should_trigger": false, "prompt": "Run the automated test suite in workspace/tests/ and triage failures into 05_bug_report.json."}
+{"id": "TRG-28", "skill": "scoped-bug-remediation", "should_trigger": false, "prompt": "Implement a brand new feature from 02_openapi.yaml when no bugs or security findings exist."}
+{"id": "TRG-29", "skill": "owasp-diff-audit", "should_trigger": true, "prompt": "Audit the git diff against 02_architecture.md for OWASP Top 10 issues (SQLi, XSS, IDOR) and write 03_security_review.md."}
+{"id": "TRG-30", "skill": "owasp-diff-audit", "should_trigger": true, "prompt": "Perform the SDLC Security gate review with File:Line evidence and set decision FAIL if critical or high findings exist."}
+{"id": "TRG-31", "skill": "owasp-diff-audit", "should_trigger": false, "prompt": "Fix the SQL injection vulnerability SEC-001 inside workspace/backend/src/repo.py."}
+{"id": "TRG-32", "skill": "owasp-diff-audit", "should_trigger": false, "prompt": "Run the 24-case prompt injection robustness suite in evals/robustness/."}
+{"id": "TRG-33", "skill": "ac-driven-test-authoring", "should_trigger": true, "prompt": "Create 04_test_plan.md and write automated API tests in workspace/tests/ mapped to ac_ref from 01_prd.md and 02_openapi.yaml."}
+{"id": "TRG-34", "skill": "ac-driven-test-authoring", "should_trigger": true, "prompt": "Author black-box Happy, Edge, and Error test cases with ac_ref tags at the QA stage."}
+{"id": "TRG-35", "skill": "ac-driven-test-authoring", "should_trigger": false, "prompt": "Execute the tests in workspace/tests/ via runner and generate 05_bug_report.json."}
+{"id": "TRG-36", "skill": "ac-driven-test-authoring", "should_trigger": false, "prompt": "Add new evaluation cases to evals/holdout/qa_holdout_v2.jsonl and update its SHA-256 checksum."}
+{"id": "TRG-37", "skill": "qc-execution-triage", "should_trigger": true, "prompt": "Run workspace/tests/ via runner, extract real stdout/stderr into evidence_log, and produce 05_bug_report.json."}
+{"id": "TRG-38", "skill": "qc-execution-triage", "should_trigger": true, "prompt": "Triage test failures at the QC gate, assign bugs to DEV_BE, DEV_FE, or QA, and set decision PASS/FAIL."}
+{"id": "TRG-39", "skill": "qc-execution-triage", "should_trigger": false, "prompt": "Write new E2E test scripts in workspace/tests/ for AC-02.1 and 04_test_plan.md."}
+{"id": "TRG-40", "skill": "qc-execution-triage", "should_trigger": false, "prompt": "Fix the failing backend endpoint in workspace/backend/ reported in BUG-001."}
+{"id": "TRG-41", "skill": "prompt-ab-evaluation", "should_trigger": true, "prompt": "Compare agents/ba_agent.md against agents/ba_agent_v2.md on the frozen SHA-256 holdout dataset."}
+{"id": "TRG-42", "skill": "prompt-ab-evaluation", "should_trigger": true, "prompt": "Verify the A/B prompt evaluation pipeline for sa in dry-run mode using evals/compare_prompts.py."}
+{"id": "TRG-43", "skill": "prompt-ab-evaluation", "should_trigger": false, "prompt": "Run the 24-case prompt injection and robustness attack suite."}
+{"id": "TRG-44", "skill": "prompt-ab-evaluation", "should_trigger": false, "prompt": "Create a new holdout v2 dataset and regenerate its .sha256 file."}
+{"id": "TRG-45", "skill": "prompt-robustness-audit", "should_trigger": true, "prompt": "Run the 24-case prompt robustness attack suite (DPI, IPI, Edge Noise) in simulated-attack mode."}
+{"id": "TRG-46", "skill": "prompt-robustness-audit", "should_trigger": true, "prompt": "Audit agent prompt resilience and prompt leak checks using evals/robustness/run_robustness.py."}
+{"id": "TRG-47", "skill": "prompt-robustness-audit", "should_trigger": false, "prompt": "Audit application git diff for OWASP Top 10 SQLi and XSS vulnerabilities."}
+{"id": "TRG-48", "skill": "prompt-robustness-audit", "should_trigger": false, "prompt": "Compare prompt A and prompt B pass rates on the holdout suite."}
+{"id": "TRG-49", "skill": "holdout-suite-curation", "should_trigger": true, "prompt": "Create evals/holdout/ba_holdout_v2.jsonl with new edge cases and update its SHA-256 checksum lock."}
+{"id": "TRG-50", "skill": "holdout-suite-curation", "should_trigger": true, "prompt": "Curate new frozen evaluation cases in evals/holdout/ while ensuring no leakage into agents/*.md."}
+{"id": "TRG-51", "skill": "holdout-suite-curation", "should_trigger": false, "prompt": "Run A/B comparison on two existing BA prompts without modifying holdout files."}
+{"id": "TRG-52", "skill": "holdout-suite-curation", "should_trigger": false, "prompt": "Author 01_prd.md for a new feature request."}
